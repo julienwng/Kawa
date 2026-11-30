@@ -8,7 +8,7 @@
 %token <int> INT
 %token TRUE FALSE
 %token OPP NOT
-%token PLUS MINUS STAR DIV REM
+%token PLUS MINUS STAR DIV REM INF INFEQ SUP SUPEQ DIFF AND OR
 %token ASSIGN
 %token <string> IDENT
 %token MAIN
@@ -39,23 +39,47 @@ instruction:
           {If(e, s1, s2)}
 ;
 
+%inline unop:
+| OPP {Opp}
+| NOT {Not}
+;
+
 %inline binop :
 | PLUS {Add}
 | MINUS {Sub}
 | STAR {Mul}
 | DIV {Div}
 | REM {Rem}
+| INF {Lt}
+;
+
+%inline comp :
+| INF {Lt}
+| INFEQ {Le}
+| SUP {Gt}
+| SUPEQ {Ge}
+| EQ {Eq}
+| DIFF {Neq}
+;
+
+%inline andor : 
+| AND {And}
+| OR {Or}
 ;
 
 expression:
 | n=INT { Int(n) }
 | TRUE {Bool(true)}
 | FALSE {Bool(false)}
+
 | x=IDENT { Get(Var x) }
 
-| OPP e1=expression {Unop(Opp, e1)}
-| NOT e1=expression {Unop(Not, e1)}
+(* Unop *)
+| op=unop e=expression {Unop(op, e)}
 
+(* Binop *)
 | e1=expression op=binop e2=expression {Binop(op, e1, e2)} 
-| LPAR e1 = expression op=binop e2=expression RPAR {Binop(op, e1, e2)} 
+| LPAR e1 = expression op=binop e2=expression RPAR {Binop(op, e1, e2)}
+| e1=expression op=comp e2=expression {Binop(op, e1, e2)}
+| e1=expression op=andor e2=expression {Binop(op, e1, e2)}
 ;

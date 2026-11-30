@@ -45,6 +45,7 @@ rule token = parse
   | "%" {REM}
 
   | "="{ASSIGN}
+  | "<"
 
   | ";"  { SEMI }
   | "("  { LPAR }

@@ -1,17 +1,22 @@
 type token =
     TRUE
+  | SUPEQ
+  | SUP
   | STAR
   | SEMI
   | RPAR
   | REM
   | PRINT
   | PLUS
+  | OR
   | OPP
   | NOT
   | MINUS
   | MAIN
   | LPAR
   | INT of int
+  | INFEQ
+  | INF
   | IF
   | IDENT of string
   | FALSE
@@ -20,12 +25,17 @@ type token =
   | END
   | ELSE
   | DIV
+  | DIFF
   | BEGIN
   | ASSIGN
+  | AND
 val menhir_begin_marker : int
+val xv_unop : Kawa.unop
 val xv_program : Kawa.program
 val xv_list_instruction_ : Kawa.seq
 val xv_instruction : Kawa.instr
 val xv_expression : Kawa.expr
+val xv_comp : Kawa.binop
 val xv_binop : Kawa.binop
+val xv_andor : Kawa.binop
 val menhir_end_marker : int

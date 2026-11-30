@@ -3,18 +3,23 @@
 
 type token = 
   | TRUE
+  | SUPEQ
+  | SUP
   | STAR
   | SEMI
   | RPAR
   | REM
   | PRINT
   | PLUS
+  | OR
   | OPP
   | NOT
   | MINUS
   | MAIN
   | LPAR
   | INT of (int)
+  | INFEQ
+  | INF
   | IF
   | IDENT of (string)
   | FALSE
@@ -23,8 +28,10 @@ type token =
   | END
   | ELSE
   | DIV
+  | DIFF
   | BEGIN
   | ASSIGN
+  | AND
 
 (* This exception is raised by the monolithic API functions. *)
 
