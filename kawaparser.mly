@@ -87,7 +87,7 @@ expression:
 | NEW id=IDENT LPAR s=separated_list(VIRG, expression) RPAR {NewCstr(id, s)}
 
 (* Unop *)
-| op=unop e=expression %prec U_MINUS {Unop(op, e)}
+| op=unop e=expression {Unop(op, e)} %prec U_MINUS
 
 (* Binop *)
 | e1=expression op=binop e2=expression {Binop(op, e1, e2)} 
