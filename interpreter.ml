@@ -33,7 +33,8 @@ let exec_prog (p: program): unit =
         
     and eval (e: expr): value = match e with
       | Int n  -> VInt n
-      | Unop(Opp, e) -> VInt ((~-) (evali e))
+      | Bool b -> VBool b
+      | Unop(Opp, e) -> VInt ( - (evali e))
       | Unop(Not, e) -> VBool( not (evalb e) ) 
       
       | Binop(Add | Sub | Mul | Div | Rem as op, e1, e2) -> 
@@ -65,13 +66,15 @@ let exec_prog (p: program): unit =
         | Or -> (||)
         | _ -> assert false
       in
-       VBool(binop (evalb e1) (evalb e2) )
+       VBool (binop (evalb e1) (evalb e2))
       
       | _ -> failwith "case not implemented in eval"
     in
-  
+    
     let rec exec (i: instr): unit = match i with
       | Print e -> Printf.printf "%d\n" (evali e)
+      | If(e,s1,s2) -> if (evalb e) then (exec_seq s1) else (exec_seq s2)
+      | While(e,s) -> let rec w e s = if (evalb e) then (exec_seq s) in w e s
       | _ -> failwith "case not implemented in exec"
     and exec_seq s = 
       List.iter exec s

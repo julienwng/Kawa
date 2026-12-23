@@ -11,8 +11,9 @@
       "main",     MAIN;
       "true",   TRUE;
       "false", FALSE;
-      "If", IF;
+      "if", IF;
       "else", ELSE;
+      "while", WHILE;
     ]
 
   let keyword_or_ident s =
@@ -22,7 +23,7 @@
 }
 
 let digit = ['0'-'9']
-let number = ['-']? digit+
+let number = digit+
 let alpha = ['a'-'z' 'A'-'Z']
 let ident = ['a'-'z' '_'] (alpha | '_' | digit)*
   
@@ -37,16 +38,17 @@ rule token = parse
   | ident as id  { keyword_or_ident id }
 
   | "!" {NOT}
-
   | "+" {PLUS}
   | "-" {MINUS}
   | "*" {STAR}
   | "/" {DIV}
   | "%" {REM}
-
+  | "." {DOT}
+  | "," {VIRG}
   | "="{ASSIGN}
-  | "<"
 
+  | "||" {OR}
+  | "&&" {AND}
   | ";"  { SEMI }
   | "("  { LPAR }
   | ")"  { RPAR }
