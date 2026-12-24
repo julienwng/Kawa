@@ -1,5 +1,8 @@
 type token =
-    TRUE
+    WHILE
+  | VIRG
+  | TRUE
+  | THIS
   | SUPEQ
   | SUP
   | STAR
@@ -9,8 +12,8 @@ type token =
   | PRINT
   | PLUS
   | OR
-  | OPP
   | NOT
+  | NEW
   | MINUS
   | MAIN
   | LPAR
@@ -24,6 +27,7 @@ type token =
   | EOF
   | END
   | ELSE
+  | DOT
   | DIV
   | DIFF
   | BEGIN
@@ -31,7 +35,11 @@ type token =
   | AND
 val menhir_begin_marker : int
 val xv_unop : Kawa.unop
+val xv_separated_nonempty_list_VIRG_expression_ : Kawa.expr list
+val xv_separated_list_VIRG_expression_ : Kawa.expr list
 val xv_program : Kawa.program
+val xv_mem : Kawa.mem_access
+val xv_loption_separated_nonempty_list_VIRG_expression__ : Kawa.expr list
 val xv_list_instruction_ : Kawa.seq
 val xv_instruction : Kawa.instr
 val xv_expression : Kawa.expr

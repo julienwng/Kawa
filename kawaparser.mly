@@ -39,7 +39,7 @@ program:
 
 instruction:
 | PRINT LPAR e=expression RPAR SEMI { Print(e) }
-| x=IDENT ASSIGN e=expression SEMI {Set(Var x, e)}
+| m=mem ASSIGN e=expression SEMI { Set(m, e)}
 | IF LPAR e=expression RPAR BEGIN s=list(instruction) END {If(e,s, [])}
 | IF LPAR e=expression RPAR BEGIN s1=list(instruction) END ELSE BEGIN s2=list(instruction) END
           {If(e, s1, s2)}
@@ -48,7 +48,8 @@ instruction:
 
 mem:
 | id=IDENT {Var(id)}
-e;
+| e=expression DOT id=IDENT {Field(e, id)}
+;
 
 %inline unop:
 | MINUS {Opp}
@@ -81,11 +82,9 @@ expression:
 | n=INT { Int(n) }
 | TRUE {Bool(true)}
 | FALSE {Bool(false)}
-
-| x=IDENT { Get(Var x) }
+| m=mem {Get(m)}
 | NEW id=IDENT { New(id)}
 | NEW id=IDENT LPAR s=separated_list(VIRG, expression) RPAR {NewCstr(id, s)}
-
 (* Unop *)
 | op=unop e=expression %prec U_MINUS {Unop(op, e)}
 

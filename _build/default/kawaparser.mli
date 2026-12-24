@@ -2,7 +2,10 @@
 (* The type of tokens. *)
 
 type token = 
+  | WHILE
+  | VIRG
   | TRUE
+  | THIS
   | SUPEQ
   | SUP
   | STAR
@@ -12,8 +15,8 @@ type token =
   | PRINT
   | PLUS
   | OR
-  | OPP
   | NOT
+  | NEW
   | MINUS
   | MAIN
   | LPAR
@@ -27,6 +30,7 @@ type token =
   | EOF
   | END
   | ELSE
+  | DOT
   | DIV
   | DIFF
   | BEGIN

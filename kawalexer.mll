@@ -46,7 +46,11 @@ rule token = parse
   | "." {DOT}
   | "," {VIRG}
   | "="{ASSIGN}
-
+  | ">" {SUP}
+  | ">=" {SUPEQ}
+  | "<" {INF}
+  | "<=" {INFEQ}
+  | "!=" {DIFF}
   | "||" {OR}
   | "&&" {AND}
   | ";"  { SEMI }

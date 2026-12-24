@@ -7,19 +7,23 @@
 
 %token <int> INT
 %token TRUE FALSE
-%token OPP NOT
-%token PLUS MINUS STAR DIV REM INF INFEQ SUP SUPEQ DIFF AND OR
+%token NOT
+%token PLUS MINUS STAR DIV REM INF INFEQ SUP SUPEQ DIFF AND OR NEW DOT THIS
 %token ASSIGN
+%token VIRG
 %token <string> IDENT
 %token MAIN
 %token LPAR RPAR BEGIN END SEMI
-%token PRINT EQ IF ELSE
+%token PRINT EQ IF ELSE WHILE
 %token EOF
 
-
+%left OR
+%left AND
+%left INF INFEQ SUP SUPEQ DIFF EQ
 %left PLUS MINUS
 %left STAR DIV REM
-%left LPAR RPAR
+%nonassoc U_MINUS
+%left DOT
 
 
 %start program
@@ -32,15 +36,22 @@ program:
     { {classes=[]; globals=[]; main} }
 ;
 
+
 instruction:
 | PRINT LPAR e=expression RPAR SEMI { Print(e) }
-| x=IDENT EQ e=expression SEMI {Set(Var x, e)}
+| x=IDENT ASSIGN e=expression SEMI {Set(Var x, e)}
+| IF LPAR e=expression RPAR BEGIN s=list(instruction) END {If(e,s, [])}
 | IF LPAR e=expression RPAR BEGIN s1=list(instruction) END ELSE BEGIN s2=list(instruction) END
           {If(e, s1, s2)}
+| WHILE LPAR e=expression RPAR BEGIN s=list(instruction) END {While(e,s)}
+;
+
+mem:
+| id=IDENT {Var(id)}
 ;
 
 %inline unop:
-| OPP {Opp}
+| MINUS {Opp}
 | NOT {Not}
 ;
 
@@ -50,7 +61,6 @@ instruction:
 | STAR {Mul}
 | DIV {Div}
 | REM {Rem}
-| INF {Lt}
 ;
 
 %inline comp :
@@ -71,11 +81,12 @@ expression:
 | n=INT { Int(n) }
 | TRUE {Bool(true)}
 | FALSE {Bool(false)}
-
-| x=IDENT { Get(Var x) }
+| m=mem{Get(m)}
+| NEW id=IDENT { New(id)}
+| NEW id=IDENT LPAR s=separated_list(VIRG, expression) RPAR {NewCstr(id, s)}
 
 (* Unop *)
-| op=unop e=expression {Unop(op, e)}
+| op=unop e=expression %prec U_MINUS {Unop(op, e)}
 
 (* Binop *)
 | e1=expression op=binop e2=expression {Binop(op, e1, e2)} 
