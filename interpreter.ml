@@ -67,7 +67,7 @@ let exec_prog (p: program): unit =
           | VObj _, Null -> false
           | Null, VObj _ -> false
           | Null, Null -> true
-          | _ -> (*assert*) false
+          | _ -> assert false
       in (match op with
           | Eq -> VBool eq
           | Neq -> VBool (not eq)
