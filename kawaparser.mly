@@ -90,7 +90,8 @@ expression:
 
 (* Binop *)
 | e1=expression op=binop e2=expression {Binop(op, e1, e2)} 
-| LPAR e1 = expression op=binop e2=expression RPAR {Binop(op, e1, e2)}
+(*| LPAR e1 = expression op=binop e2=expression RPAR {Binop(op, e1, e2)}*)
+| LPAR e=expression RPAR { e }
 | e1=expression op=comp e2=expression {Binop(op, e1, e2)}
 | e1=expression op=andor e2=expression {Binop(op, e1, e2)}
 ;
