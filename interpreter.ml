@@ -67,19 +67,21 @@ let exec_prog (p: program): unit =
           | VObj _, Null -> false
           | Null, VObj _ -> false
           | Null, Null -> true
-          | _ -> assert false
+          | _ -> (*assert*) false
       in (match op with
           | Eq -> VBool eq
           | Neq -> VBool (not eq)
           | _ -> assert false
          )
-      | Binop(And | Or as op, e1, e2) ->
+      (*| Binop(And | Or as op, e1, e2) ->
         let binop = match op with
         | And -> (&&)
         | Or -> (||)
         | _ -> assert false
       in
-       VBool (binop (evalb e1) (evalb e2))
+       VBool (binop (evalb e1) (evalb e2)) *)
+      | Binop(And, e1, e2) -> VBool ( (evalb e1) && (evalb e2) )
+      | Binop(Or, e1, e2) -> VBool ( (evalb e1) || (evalb e2) )
 
       | _ -> failwith "case not implemented in eval"
     in
