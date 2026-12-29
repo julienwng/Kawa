@@ -40,9 +40,17 @@ let typecheck_prog p =
       check e1 TBool tenv;
       check e2 TBool tenv;
       TBool
+    | Binop((Eq | Neq), e1, e2) ->
+      let t1 = type_expr e1 tenv in
+      let t2 = type_expr e2 tenv in
+      if t1 <> t2 then type_error t2 t1;
+      TBool
+    | Get m -> type_mem_access m tenv
     | _ -> failwith "case not implemented in type_expr"
 
   and type_mem_access m tenv = match m with
+    | Var x -> Env.find x tenv
+    | Field (f, s) -> failwith "TODO attributs d'un objet"
     | _ -> failwith "case not implemented in type_mem_access"
   in
 
