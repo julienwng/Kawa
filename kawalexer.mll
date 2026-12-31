@@ -21,6 +21,10 @@
       "var", VAR;
       "method", METHOD;
       "new", NEW;
+      "int", TINT;
+      "bool", TBOOL;
+      "void", TVOID;
+      "return", RETURN;
     ]
 
   let keyword_or_ident s =
