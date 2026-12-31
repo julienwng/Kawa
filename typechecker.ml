@@ -21,9 +21,36 @@ let typecheck_prog p =
 
   and type_expr e tenv = match e with
     | Int _  -> TInt
+    | Bool _ -> TBool
+    | Unop(Opp, e) -> 
+      check e TInt tenv;
+      TInt
+    | Unop(Not, e) ->
+      check e TBool tenv;
+      TBool
+    | Binop((Add | Sub | Mul | Div | Rem), e1, e2) ->
+      check e1 TInt tenv;
+      check e2 TInt tenv;
+      TInt
+    | Binop((Lt | Le | Gt | Ge), e1, e2) ->
+      check e1 TInt tenv;
+      check e2 TInt tenv;
+      TBool
+    | Binop((And | Or), e1, e2) ->
+      check e1 TBool tenv;
+      check e2 TBool tenv;
+      TBool
+    | Binop((Eq | Neq), e1, e2) ->
+      let t1 = type_expr e1 tenv in
+      let t2 = type_expr e2 tenv in
+      if t1 <> t2 then type_error t2 t1;
+      TBool
+    | Get m -> type_mem_access m tenv
     | _ -> failwith "case not implemented in type_expr"
 
   and type_mem_access m tenv = match m with
+    | Var x -> Env.find x tenv
+    | Field (f, s) -> failwith "TODO attributs d'un objet"
     | _ -> failwith "case not implemented in type_mem_access"
   in
 

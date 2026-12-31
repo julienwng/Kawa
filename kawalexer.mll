@@ -57,6 +57,7 @@ rule token = parse
   | ">=" {SUPEQ}
   | "<" {INF}
   | "<=" {INFEQ}
+  | "==" {EQ}
   | "!=" {DIFF}
   | "||" {OR}
   | "&&" {AND}
