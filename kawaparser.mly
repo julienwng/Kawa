@@ -19,7 +19,8 @@
 
 %left OR
 %left AND
-%left INF INFEQ SUP SUPEQ DIFF EQ
+%left DIFF EQ
+%left INF INFEQ SUP SUPEQ
 %left PLUS MINUS
 %left STAR DIV REM
 %nonassoc U_MINUS
@@ -122,7 +123,6 @@ expression:
 | e1=expression op=comp e2=expression {Binop(op, e1, e2)}
 | e1=expression op=andor e2=expression {Binop(op, e1, e2)}
 
-| LPAR e=expression RPAR {e}
 | NEW id=IDENT { New(id)}
 | NEW id=IDENT LPAR s=separated_list(VIRG, expression) RPAR {NewCstr(id, s)}
 | e=expression DOT id=IDENT LPAR s=separated_list(VIRG, expression) RPAR {MethCall(e, id, s)}
