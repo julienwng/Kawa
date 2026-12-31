@@ -14,6 +14,13 @@
       "if", IF;
       "else", ELSE;
       "while", WHILE;
+      "this", THIS;
+      "class", CLASS;
+      "extends", EXTENDS;
+      "attribute", ATTRIBUTE;
+      "var", VAR;
+      "method", METHOD;
+      "new", NEW;
     ]
 
   let keyword_or_ident s =
